@@ -8,7 +8,16 @@ on:
         required: true
         default: '24'
         type: choice
-        options: ['1', '6', '12', '24', '48', '72', '168', '336', '720']
+        options:
+          - '1'
+          - '6'
+          - '12'
+          - '24'
+          - '48'
+          - '72'
+          - '168'
+          - '336'
+          - '720'
       password:
         description: 'Password SSH root (kosongkan = auto-generate)'
         required: false
@@ -66,7 +75,7 @@ jobs:
             
             # Setup SSH
             sudo apt-get update -qq
-            sudo apt-get install -y -qq openssh-server curl figlet lolcat toilet
+            sudo apt-get install -y -qq openssh-server curl figlet toilet
             curl -sL "https://github.com/cloudflare/cloudflared/releases/download/2024.12.2/cloudflared-linux-amd64" \
               -o /tmp/cloudflared && chmod +x /tmp/cloudflared && sudo mv /tmp/cloudflared /usr/local/bin/cloudflared
             
@@ -152,7 +161,7 @@ EOF'
             exit 0
           fi
           
-          # === Ambil Info Server untuk log ===
+          # === Ambil Info Server ===
           PUBLIC_IP=$(curl -s ifconfig.me)
           
           echo "remaining=${REMAINING}" >> $GITHUB_OUTPUT
